@@ -1,0 +1,15 @@
+Replace get_io_service(), which was removed in Boost 1.70.
+
+diff --git a/src/http_server.cpp b/src/http_server.cpp
+index 4113423..04ed9b0 100644
+--- a/src/http_server.cpp
++++ b/src/http_server.cpp
+@@ -31,7 +31,7 @@ web_server::web_server(boost::asio::io_service& io_service, int port)
+ 
+ void web_server::start_accept()
+ {
+-	socket_ptr socket(new tcp::socket(acceptor_.get_io_service()));
++	socket_ptr socket(new tcp::socket(acceptor_.get_executor()));
+ 	acceptor_.async_accept(*socket, boost::bind(&web_server::handle_accept, this, socket, boost::asio::placeholders::error));
+ 
+ }
